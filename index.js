@@ -1,6 +1,5 @@
 const http = require('http');
 const https = require('https');
-const url = require('url');
 
 const GOOGLE_REVIEW_LINK = 'https://g.page/r/CV5vfMCyIIkpEBM/review';
 const SURVEY_LINK = 'https://forms.gle/j3hZQ9y3ED9yDHYV7';
@@ -53,7 +52,7 @@ const server = http.createServer(async (req, res) => {
 
       let replyText = '';
       if (score === 5) {
-        replyText = `Thank you so much! We're thrilled you had a 5-star experience! Would you mind sharing it on Google? It means the world to us! 😊 ${GOOGLE_REVIEW_LINK}`;
+        replyText = `Thank you! Your driver would love it if you took 30 seconds to share your experience on Google — it means the world to small businesses like ours! 😊 ${GOOGLE_REVIEW_LINK}`;
       } else if (score >= 1 && score <= 4) {
         replyText = `Thank you for your honest feedback! We're sorry your experience wasn't perfect. We'd love to know how we can improve: ${SURVEY_LINK}`;
       } else {
